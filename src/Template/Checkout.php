@@ -18,6 +18,14 @@ class Checkout extends Layout
                     <div class="frame">
                         <h2 class="frame__title">Order Summary</h2>
                         <div class="frame__contents">
+                            <div class="form-field form-field">
+                                    
+                                <div class="form-field__contents">
+                                    <input type="checkbox" name="beta-preference" id="beta-preference" />
+                                    <label class="form-field__label" for="beta-preference">With our “Rise & Shine” beta program, you get early access to new features, but they may not always work perfectly. You can change your beta preference at any time after you join. </label>
+                                </div>
+                               
+                            </div>
                             <table class="order-summary">
                                 <thead>
                                     <tr>
@@ -28,7 +36,7 @@ class Checkout extends Layout
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td>Product Thumbnail</td>
+                                        <td><img src="../../highres-assets/product.jpg" alt="Product Image"></td>
                                         <td>Lorem Widget</td>
                                         <td>1</td>
                                     </tr>
@@ -82,10 +90,20 @@ class Checkout extends Layout
                                 </div>
                             </div>
                             <div class="form-field form-field--required">
-                                <label class="form-field__label" for="billing_address_line1">Street Address: <span class="form-field__label-required"> (required)</span></label>
+                                <label class="form-field__label" for="billing_address_line1">Street Address Line 1: <span class="form-field__label-required"> (required)</span></label>
                                 <div class="form-field__contents">
                                     <div class="textarea__container">
-                                        <textarea name="billing_address_line1" id="billing_address_line1" class="textarea" rows="2" cols="35"></textarea>
+                                        <!-- <textarea name="billing_address_line1" id="billing_address_line1" class="textarea" rows="2" cols="35"></textarea> -->
+                                        <input type="text" name="billing_address_line1" id="billing_address_line1" class="entry" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-field form-field--required">
+                                <label class="form-field__label" for="billing_address_line1">Street Address Line 2: </label>
+                                <div class="form-field__contents">
+                                    <div class="textarea__container">
+                                        <!-- <textarea name="billing_address_line1" id="billing_address_line1" class="textarea" rows="2" cols="35"></textarea> -->
+                                        <input type="text" name="billing_address_line2" id="billing_address_line2" class="entry" />
                                     </div>
                                 </div>
                             </div>
@@ -100,6 +118,9 @@ class Checkout extends Layout
                                 <div class="form-field__contents">
                                     <input type="text" name="billing_address_postalcode" id="billing_address_postalcode" class="entry entry--postal-code" value="" size="10" maxlength="50" />
                                 </div>
+                            </div>
+                            <div class="form-field">
+                                <button type="submit" class="place-order">Place Order</button>
                             </div>
                         </div>
                     </div>
