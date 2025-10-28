@@ -10,12 +10,6 @@ use Parsedown;
 
 class PostDetails extends Controller
 {
-    /**
-     * TODO: When this property is assigned in loadData this PHPStan override
-     * can be removed.
-     *
-     * @phpstan-ignore property.unusedType
-     */
     private ?Model\Post $post = null;
 
     public function getContext(): Context
