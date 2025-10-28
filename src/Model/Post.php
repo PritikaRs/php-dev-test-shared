@@ -66,4 +66,20 @@ class Post
         $data = $stmt->fetchObject(\silverorange\DevTest\Model\Post::class, [[]]);
         return $data;
     }
+
+    public function findAll(): array
+    {
+        $config = new Config();
+        $db = new Database($config->dsn);
+        $pdo = $db->getConnection();
+
+        $stmt = $pdo->query(
+            'SELECT p.id, p.title, a.full_name AS author_name, p.created_at
+            FROM posts p
+            JOIN authors a ON p.author = a.id
+            ORDER BY p.created_at DESC'
+        );
+
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
 }
