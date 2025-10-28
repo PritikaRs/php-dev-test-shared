@@ -22,7 +22,7 @@ class Checkout extends Layout
                                     
                                 <div class="form-field__contents">
                                     <input type="checkbox" name="beta-preference" id="beta-preference" />
-                                    <label class="form-field__label" for="beta-preference">With our “Rise & Shine” beta program, you get early access to new features, but they may not always work perfectly. You can change your beta preference at any time after you join. </label>
+                                    <label class="form-field__checkboxlabel" for="beta-preference">With our “Rise & Shine” beta program, you get early access to new features, but they may not always work perfectly. You can change your beta preference at any time after you join. </label>
                                 </div>
                                
                             </div>
@@ -36,7 +36,7 @@ class Checkout extends Layout
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td><img src="../../highres-assets/product.jpg" alt="Product Image"></td>
+                                        <td><img src="/highres-assets/product.jpg" alt="Product Image" class="product-image"></td>
                                         <td>Lorem Widget</td>
                                         <td>1</td>
                                     </tr>
@@ -93,7 +93,6 @@ class Checkout extends Layout
                                 <label class="form-field__label" for="billing_address_line1">Street Address Line 1: <span class="form-field__label-required"> (required)</span></label>
                                 <div class="form-field__contents">
                                     <div class="textarea__container">
-                                        <!-- <textarea name="billing_address_line1" id="billing_address_line1" class="textarea" rows="2" cols="35"></textarea> -->
                                         <input type="text" name="billing_address_line1" id="billing_address_line1" class="entry" />
                                     </div>
                                 </div>
@@ -102,7 +101,6 @@ class Checkout extends Layout
                                 <label class="form-field__label" for="billing_address_line1">Street Address Line 2: </label>
                                 <div class="form-field__contents">
                                     <div class="textarea__container">
-                                        <!-- <textarea name="billing_address_line1" id="billing_address_line1" class="textarea" rows="2" cols="35"></textarea> -->
                                         <input type="text" name="billing_address_line2" id="billing_address_line2" class="entry" />
                                     </div>
                                 </div>
