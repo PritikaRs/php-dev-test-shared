@@ -8,7 +8,6 @@ class PostDetails extends Layout
 {
     protected function renderPage(Context $context): string
     {
-        // print_r({$context}); dis;
         return <<<HTML
         <div class="post-details">
             <p><strong>Title:</strong> {$context->title}</p>

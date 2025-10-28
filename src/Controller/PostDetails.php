@@ -56,7 +56,6 @@ class PostDetails extends Controller
 
     protected function loadData(): void
     {
-        // TODO: Load post from database here. $this->params[0] is the post id.
         $post = new Post();
         $data = $post->findById($this->params[0]);
         $this->post =  $data;
