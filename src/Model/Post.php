@@ -15,17 +15,19 @@ class Post
     public string $modified_at;
     public string $author;
 
-    public function __construct(array $data)
+    public function __construct(array $data= [])
     {
+        if (!empty($data)) {
         $this->id = $data['id'] ?? uniqid();
         $this->title = $data['title'];
         $this->body = $data['body'];
         $this->created_at = $data['created_at'];
         $this->modified_at =  $data['modified_at'];
         $this->author = $data['author'];
+        }
     }
 
-    public function save()
+    public function save(): void
     {
         $config = new Config();
         $db = new Database($config->dsn);
@@ -47,5 +49,21 @@ class Post
             ':created_at' => $this->created_at,
             ':modified_at' => $this->modified_at,
         ]);
+    }
+
+    public function findById($id){
+        
+        $config = new Config();
+        $db = new Database($config->dsn);
+        $pdo = $db->getConnection();
+        $stmt = $pdo->prepare('SELECT p.id, p.title, p.body, p.created_at, p.modified_at, a.full_name AS author_name
+                                      FROM posts p
+                                      JOIN authors a ON p.author = a.id
+                                      WHERE p.id = :id');
+                                      
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+        $data = $stmt->fetchObject(\silverorange\DevTest\Model\Post::class, [[]]);
+        return $data;
     }
 }

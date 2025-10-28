@@ -5,6 +5,8 @@ namespace silverorange\DevTest\Controller;
 use silverorange\DevTest\Context;
 use silverorange\DevTest\Template;
 use silverorange\DevTest\Model;
+use silverorange\DevTest\Model\Post;
+use Parsedown;
 
 class PostDetails extends Controller
 {
@@ -24,8 +26,11 @@ class PostDetails extends Controller
             $context->title = 'Not Found';
             $context->content = "A post with id {$this->params[0]} was not found.";
         } else {
+            $parsedown = new Parsedown();
+
             $context->title = $this->post->title;
-            $context->content = $this->params[0];
+            $context->content = $parsedown->text($this->post->body);
+            $context->author = $this->post->author_name;
         }
 
         return $context;
@@ -52,6 +57,10 @@ class PostDetails extends Controller
     protected function loadData(): void
     {
         // TODO: Load post from database here. $this->params[0] is the post id.
-        $this->post = null;
+        $post = new Post();
+        $data = $post->findById($this->params[0]);
+        $this->post =  $data;
     }
+
+    
 }
